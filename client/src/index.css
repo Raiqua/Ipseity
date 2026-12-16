@@ -1,0 +1,64 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --color-bg: #f3f6fb;
+  --color-surface: #ffffff;
+  --color-field: #e9eef6;
+  --color-accent: #2563eb;
+  --color-mint: #059669;
+  --color-muted: #64748b;
+  /* darker shades so coloured text stays readable on white */
+  --color-amber-300: #b45309;
+  --color-red-400: #dc2626;
+}
+
+body {
+  background: var(--color-bg);
+  color: #0f172a;
+}
+
+/* white cards with a soft edge */
+.bg-surface {
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 1px 3px rgb(15 23 42 / 0.06);
+}
+header.bg-surface {
+  border-width: 0 0 1px;
+  box-shadow: none;
+}
+
+/* white text on blue buttons */
+.bg-accent {
+  color: #fff;
+}
+
+.input {
+  width: 100%;
+  background: #f8fafc;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  padding: 10px 12px;
+  color: #0f172a;
+}
+.input::placeholder {
+  color: #94a3b8;
+}
+.input:focus {
+  outline: 2px solid var(--color-accent);
+  outline-offset: -1px;
+}
+
+.btn {
+  width: 100%;
+  background: var(--color-accent);
+  color: #fff;
+  border-radius: 10px;
+  padding: 10px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.btn:hover {
+  background: #1d4ed8;
+}
