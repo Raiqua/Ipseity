@@ -4,7 +4,7 @@ import api, { errorMessage } from '../api';
 
 const monthLabel = (m) =>
   new Date(`${m}-01T00:00:00Z`).toLocaleDateString('en-IN', { month: 'short', year: '2-digit', timeZone: 'UTC' });
-const tooltipStyle = { background: '#ffffff', border: '1px solid #e2e8f0', borderRadius: 8, color: '#0f172a' };
+const tooltipStyle = { background: '#f6f2e9', border: '1px solid #d9d1c1', borderRadius: 8, color: '#2a1417' };
 const adminError = (err) => (err.response?.status === 403 ? 'Admins only' : errorMessage(err));
 
 function Overview() {
@@ -21,7 +21,7 @@ function Overview() {
       const url = URL.createObjectURL(res.data);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `ipseity-report-${new Date().toLocaleDateString('en-CA')}.csv`;
+      a.download = `eta-report-${new Date().toLocaleDateString('en-CA')}.csv`;
       a.click();
       URL.revokeObjectURL(url);
     } catch (err) {
@@ -59,13 +59,13 @@ function Overview() {
         <h2 className="font-semibold mb-2">Last 6 months</h2>
         <ResponsiveContainer width="100%" height={220}>
           <BarChart data={s.monthly} margin={{ top: 8, right: 8, bottom: 0, left: 0 }}>
-            <CartesianGrid stroke="#e2e8f0" vertical={false} />
-            <XAxis dataKey="month" tickFormatter={monthLabel} stroke="#64748b" fontSize={11} />
-            <YAxis allowDecimals={false} stroke="#64748b" fontSize={11} width={30} />
-            <Tooltip contentStyle={tooltipStyle} labelFormatter={monthLabel} cursor={{ fill: '#0f172a0d' }} />
+            <CartesianGrid stroke="#d9d1c1" vertical={false} />
+            <XAxis dataKey="month" tickFormatter={monthLabel} stroke="#7d726b" fontSize={11} />
+            <YAxis allowDecimals={false} stroke="#7d726b" fontSize={11} width={30} />
+            <Tooltip contentStyle={tooltipStyle} labelFormatter={monthLabel} cursor={{ fill: '#3a15190d' }} />
             <Legend />
-            <Bar dataKey="signups" name="New users" fill="#2563eb" radius={[4, 4, 0, 0]} />
-            <Bar dataKey="entries" name="Entries added" fill="#059669" radius={[4, 4, 0, 0]} />
+            <Bar dataKey="signups" name="New users" fill="#7a2a33" radius={[4, 4, 0, 0]} />
+            <Bar dataKey="entries" name="Entries added" fill="#3f6b4b" radius={[4, 4, 0, 0]} />
           </BarChart>
         </ResponsiveContainer>
       </div>

@@ -13,8 +13,8 @@ const CATEGORIES = {
   investment: ['Stocks', 'Mutual funds', 'SIP', 'Fixed deposit', 'Gold', 'Other'],
   asset: ['Property', 'Vehicle', 'Jewellery', 'Cash in hand', 'Other'],
 };
-const COLORS = { Savings: '#059669', Investments: '#2563eb', Assets: '#f59e0b' };
-const tooltipStyle = { background: '#ffffff', border: '1px solid #e2e8f0', borderRadius: 8, color: '#0f172a' };
+const COLORS = { Savings: '#3f6b4b', Investments: '#7a2a33', Assets: '#c28a2c' };
+const tooltipStyle = { background: '#f6f2e9', border: '1px solid #d9d1c1', borderRadius: 8, color: '#2a1417' };
 
 export default function Wealth() {
   const [data, setData] = useState({ holdings: [], totals: { savings: 0, investments: 0, assets: 0, netWorth: 0 }, history: [] });
@@ -107,11 +107,11 @@ export default function Wealth() {
         <h2 className="font-semibold mb-2">Net worth over time</h2>
         <ResponsiveContainer width="100%" height={240}>
           <LineChart data={history} margin={{ top: 8, right: 8, bottom: 0, left: 0 }}>
-            <CartesianGrid stroke="#e2e8f0" vertical={false} />
-            <XAxis dataKey="month" tickFormatter={monthLabel} stroke="#64748b" fontSize={11} interval="preserveStartEnd" />
-            <YAxis tickFormatter={compact} stroke="#64748b" fontSize={11} width={45} />
+            <CartesianGrid stroke="#d9d1c1" vertical={false} />
+            <XAxis dataKey="month" tickFormatter={monthLabel} stroke="#7d726b" fontSize={11} interval="preserveStartEnd" />
+            <YAxis tickFormatter={compact} stroke="#7d726b" fontSize={11} width={45} />
             <Tooltip contentStyle={tooltipStyle} labelFormatter={monthLabel} formatter={(v) => [rupees(v), 'Net worth']} />
-            <Line type="monotone" dataKey="netWorth" stroke="#2563eb" strokeWidth={2} dot={{ r: 3 }} />
+            <Line type="monotone" dataKey="netWorth" stroke="#7a2a33" strokeWidth={2} dot={{ r: 3 }} />
           </LineChart>
         </ResponsiveContainer>
       </div>

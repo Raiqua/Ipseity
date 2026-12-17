@@ -47,9 +47,9 @@ export default function Dashboard() {
 
   return (
     <div className="max-w-2xl mx-auto p-4 space-y-4">
-      <h1 className="text-xl font-bold">Hi, {d.me.name} </h1>
+      <h1>Hi, {d.me.name}</h1>
 
-      <Link to="/wealth" className="block bg-surface rounded-2xl p-5">
+      <Link to="/wealth" className="block card-dark p-5">
         <p className="text-sm text-muted">Net worth</p>
         <p className="text-3xl font-bold text-mint">{rupees(totals.netWorth)}</p>
         <p className={`text-sm ${change < 0 ? 'text-red-400' : 'text-muted'}`}>
@@ -78,7 +78,7 @@ export default function Dashboard() {
       </div>
 
       <div className="bg-surface rounded-xl p-4 border-l-4 border-accent">
-        <p className="text-sm text-muted"> Insight</p>
+        <p className="text-sm text-muted">💡 Insight</p>
         <p>{insight(d.tx.summary)}</p>
         {d.me.financialGoal && <p className="text-xs text-muted mt-2">Your goal: {d.me.financialGoal}</p>}
       </div>

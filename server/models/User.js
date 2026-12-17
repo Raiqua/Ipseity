@@ -9,6 +9,8 @@ const userSchema = new mongoose.Schema(
     disabled: { type: Boolean, default: false },
     lastActiveAt: { type: Date, default: Date.now },
     avatar: { type: String, default: '' },
+    resetTokenHash: { type: String, select: false },
+    resetExpires: { type: Date, select: false },
     occupation: { type: String, default: '', trim: true },
     monthlyIncome: { type: Number, default: 0, min: 0 },
     financialGoal: { type: String, default: '', trim: true },

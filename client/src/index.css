@@ -1,49 +1,67 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
 @import "tailwindcss";
 
 @theme {
   --font-sans: 'Inter', system-ui, sans-serif;
-  --color-bg: #f3f6fb;
-  --color-surface: #ffffff;
-  --color-field: #e9eef6;
-  --color-accent: #2563eb;
-  --color-mint: #059669;
-  --color-muted: #64748b;
-  /* darker shades so coloured text stays readable on white */
-  --color-amber-300: #b45309;
-  --color-red-400: #dc2626;
+  --color-bg: #e9e4d8;        /* warm cream page */
+  --color-surface: #f6f2e9;   /* lighter cream cards */
+  --color-field: #ded7c8;     /* hover / soft fills */
+  --color-accent: #7a2a33;    /* maroon */
+  --color-mint: #3f6b4b;      /* deep sage green for positive numbers */
+  --color-muted: #7d726b;     /* warm grey */
+  /* darker shades so coloured text stays readable on cream */
+  --color-amber-300: #a45a1a;
+  --color-red-400: #b3261e;
 }
 
 body {
   background: var(--color-bg);
-  color: #0f172a;
+  color: #2a1417;
 }
 
-/* white cards with a soft edge */
+/* big light headings, like the reference design */
+h1 {
+  font-weight: 300;
+  letter-spacing: -0.025em;
+  font-size: 1.75rem;
+}
+
+/* cream cards with a soft edge */
 .bg-surface {
-  border: 1px solid #e2e8f0;
-  box-shadow: 0 1px 3px rgb(15 23 42 / 0.06);
+  border: 1px solid #d9d1c1;
+  box-shadow: 0 1px 2px rgb(58 21 25 / 0.05);
 }
 header.bg-surface {
   border-width: 0 0 1px;
   box-shadow: none;
+  background: var(--color-bg);
 }
 
-/* white text on blue buttons */
+/* dark maroon highlight card */
+.card-dark {
+  background: #3a1519;
+  color: #f4ece4;
+  border-radius: 1rem;
+}
+.card-dark .text-muted { color: #c8b3aa; }
+.card-dark .text-mint { color: #cfe6c6; }
+.card-dark .text-red-400 { color: #ffb4a8; }
+
+/* white text on maroon buttons */
 .bg-accent {
   color: #fff;
 }
 
 .input {
   width: 100%;
-  background: #f8fafc;
-  border: 1px solid #cbd5e1;
+  background: #fbf9f4;
+  border: 1px solid #cfc6b4;
   border-radius: 10px;
   padding: 10px 12px;
-  color: #0f172a;
+  color: #2a1417;
 }
 .input::placeholder {
-  color: #94a3b8;
+  color: #a39a8f;
 }
 .input:focus {
   outline: 2px solid var(--color-accent);
@@ -56,9 +74,9 @@ header.bg-surface {
   color: #fff;
   border-radius: 10px;
   padding: 10px;
-  font-weight: 600;
+  font-weight: 500;
   cursor: pointer;
 }
 .btn:hover {
-  background: #1d4ed8;
+  background: #5e1f27;
 }

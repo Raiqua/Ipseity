@@ -9,11 +9,14 @@ import Wealth from './pages/Wealth';
 import Profile from './pages/Profile';
 import Feedback from './pages/Feedback';
 import Admin from './pages/Admin';
+import ForgotPassword from './pages/ForgotPassword';
+import ResetPassword from './pages/ResetPassword';
 
 function Private({ children }) {
   return localStorage.getItem('token') ? children : <Navigate to="/login" />;
 }
 
+// Logged-in users go straight to the dashboard instead of seeing the login page
 function Guest({ children }) {
   return localStorage.getItem('token') ? <Navigate to="/" /> : children;
 }
@@ -23,6 +26,8 @@ export default function App() {
     <BrowserRouter>
       <Routes>
         <Route path="/login" element={<Guest><Auth /></Guest>} />
+        <Route path="/forgot" element={<ForgotPassword />} />
+        <Route path="/reset/:token" element={<ResetPassword />} />
         <Route element={<Private><Layout /></Private>}>
           <Route path="/" element={<Dashboard />} />
           <Route path="/expenses" element={<Expenses />} />

@@ -72,7 +72,7 @@ export default function Layout() {
           {open && (
             <div role="menu" className="absolute right-3 mt-2 w-56 bg-surface rounded-xl py-1 z-40"
               style={{ boxShadow: '0 10px 25px rgb(15 23 42 / 0.15)' }}>
-              <div className="px-4 py-3 border-b border-slate-200">
+              <div className="px-4 py-3 border-b border-field">
                 <p className="font-semibold truncate">{user?.name}</p>
                 <p className="text-xs text-muted truncate">{user?.email}</p>
               </div>
